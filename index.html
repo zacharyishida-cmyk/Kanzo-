@@ -29,7 +29,7 @@ body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    opacity: .35;
+    opacity: .3;
     background: repeating-radial-gradient(
         ellipse at 50% 50%,
         transparent 0 35px,
@@ -78,7 +78,6 @@ body::before {
     background: rgba(255,255,255,.2);
     border: 1px solid rgba(255,255,255,.5);
     backdrop-filter: blur(15px);
-    box-shadow: 0 10px 35px rgba(0,0,0,.2);
 }
 
 .search input {
@@ -126,6 +125,7 @@ h2 {
     text-decoration: none;
     color: white;
     transition: .25s;
+    cursor: pointer;
 }
 
 .app:hover {
@@ -184,7 +184,7 @@ h2 {
     margin: 25px auto;
     padding: 25px;
     border-radius: 20px;
-    background: rgba(0,30,65,.65);
+    background: rgba(0,30,65,.75);
     border: 1px solid rgba(255,255,255,.3);
     backdrop-filter: blur(15px);
 }
@@ -194,6 +194,9 @@ h2 {
     padding: 10px 15px;
     border: none;
     border-radius: 20px;
+}
+
+.panel button, .panel select {
     cursor: pointer;
 }
 
@@ -215,115 +218,254 @@ footer {
     letter-spacing: 3px;
     opacity: .7;
 }
+
+/* NAVEGADOR INTERIOR */
+
+#appViewer {
+    display: none;
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+    text-align: left;
+}
+
+.browserBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px;
+    border-radius: 18px;
+    background: rgba(0,25,55,.8);
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.browserBar button {
+    border: 1px solid rgba(255,255,255,.5);
+    color: white;
+    background: rgba(255,255,255,.15);
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#pageTitle {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#appFrame {
+    display: block;
+    width: 100%;
+    height: 78vh;
+    min-height: 400px;
+    margin-top: 15px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 18px;
+    background: white;
+}
+
+#blockedMessage {
+    display: none;
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 15px;
+    background: rgba(0,25,55,.85);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+#blockedMessage a {
+    color: #a9efff;
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-    <h1 class="logo" id="logo">𝓚𝓪𝓷𝔃𝓸</h1>
-    <p class="subtitle">YOUR IMAGINATION IS CRAZY</p>
+    <main id="homeScreen">
 
-    <form class="search" id="searchForm">
-        <input id="searchInput" type="text"
-               placeholder="Search anything or enter a website..."
-               autocomplete="off">
-        <button type="submit">GO</button>
-    </form>
+        <h1 class="logo" id="logo">𝓚𝓪𝓷𝔃𝓸</h1>
+        <p class="subtitle">YOUR IMAGINATION IS CRAZY</p>
 
-    <h2>YOUR APPS</h2>
+        <form class="search" id="searchForm">
+            <input id="searchInput"
+                type="text"
+                placeholder="Search anything or enter a website..."
+                autocomplete="off">
+            <button type="submit">GO</button>
+        </form>
 
-    <div class="apps">
-        <a class="app" href="https://www.google.com" target="_blank">
-            <div class="app-icon">G</div><span>Google</span>
-        </a>
-        <a class="app" href="https://www.youtube.com" target="_blank">
-            <div class="app-icon">▶</div><span>YouTube</span>
-        </a>
-        <a class="app" href="https://www.instagram.com" target="_blank">
-            <div class="app-icon">◎</div><span>Instagram</span>
-        </a>
-        <a class="app" href="https://www.tiktok.com" target="_blank">
-            <div class="app-icon">♪</div><span>TikTok</span>
-        </a>
-        <a class="app" href="https://www.pinterest.com" target="_blank">
-            <div class="app-icon">P</div><span>Pinterest</span>
-        </a>
-        <a class="app" href="https://open.spotify.com" target="_blank">
-            <div class="app-icon">♫</div><span>Spotify</span>
-        </a>
-        <a class="app" href="https://www.netflix.com" target="_blank">
-            <div class="app-icon">N</div><span>Netflix</span>
-        </a>
-        <a class="app" href="https://github.com" target="_blank">
-            <div class="app-icon">⌘</div><span>GitHub</span>
-        </a>
-    </div>
+        <h2>YOUR APPS</h2>
 
-    <div class="controls">
-        <button class="control-button" onclick="togglePanel('customPanel')">
-            ✨ Personalizar
-        </button>
-        <button class="control-button" onclick="togglePanel('historyPanel')">
-            ◷ Historial
-        </button>
-        <button class="control-button" id="hiddenButton" onclick="toggleHidden()">
-            ◉ Oculto: OFF
-        </button>
-    </div>
+        <div class="apps">
 
-    <div class="panel" id="customPanel">
-        <h3>Personaliza KANZO</h3>
-        <p>Elige el color de tu océano:</p>
-        <button onclick="changeOcean(1)">🌊 Océano azul</button>
-        <button onclick="changeOcean(2)">🩵 Agua turquesa</button>
-        <button onclick="changeOcean(3)">🌌 Mar profundo</button>
+            <a class="app" href="#" onclick="openApp('https://www.google.com','Google');return false;">
+                <div class="app-icon">G</div><span>Google</span>
+            </a>
 
-        <p>Tipo de letra:</p>
-        <select onchange="changeFont(this.value)">
-            <option value="Brush Script MT">Caligrafía</option>
-            <option value="Georgia">Elegante</option>
-            <option value="Arial">Moderna</option>
-            <option value="Times New Roman">Clásica</option>
-        </select>
+            <a class="app" href="#" onclick="openApp('https://www.youtube.com','YouTube');return false;">
+                <div class="app-icon">▶</div><span>YouTube</span>
+            </a>
 
-        <p>Nombre:</p>
-        <input id="newName" placeholder="Nuevo nombre">
-        <button onclick="changeName()">Cambiar</button>
-    </div>
+            <a class="app" href="#" onclick="openApp('https://www.instagram.com','Instagram');return false;">
+                <div class="app-icon">◎</div><span>Instagram</span>
+            </a>
 
-    <div class="panel" id="historyPanel">
-        <h3>Tu historial de KANZO</h3>
-        <div id="historyList">Todavía no hay búsquedas.</div>
-        <button onclick="clearHistory()">Borrar historial</button>
-    </div>
+            <a class="app" href="#" onclick="openApp('https://www.tiktok.com','TikTok');return false;">
+                <div class="app-icon">♪</div><span>TikTok</span>
+            </a>
 
-    <footer>WELCOME TO YOUR WORLD</footer>
+            <a class="app" href="#" onclick="openApp('https://www.pinterest.com','Pinterest');return false;">
+                <div class="app-icon">P</div><span>Pinterest</span>
+            </a>
+
+            <a class="app" href="#" onclick="openApp('https://open.spotify.com','Spotify');return false;">
+                <div class="app-icon">♫</div><span>Spotify</span>
+            </a>
+
+            <a class="app" href="#" onclick="openApp('https://www.netflix.com','Netflix');return false;">
+                <div class="app-icon">N</div><span>Netflix</span>
+            </a>
+
+            <a class="app" href="#" onclick="openApp('https://github.com','GitHub');return false;">
+                <div class="app-icon">⌘</div><span>GitHub</span>
+            </a>
+
+        </div>
+
+        <div class="controls">
+            <button class="control-button" onclick="togglePanel('customPanel')">
+                ✨ Personalizar
+            </button>
+
+            <button class="control-button" onclick="togglePanel('historyPanel')">
+                ◷ Historial
+            </button>
+
+            <button class="control-button" id="hiddenButton" onclick="toggleHidden()">
+                ◉ Oculto: OFF
+            </button>
+        </div>
+
+        <div class="panel" id="customPanel">
+            <h3>Personaliza KANZO</h3>
+
+            <p>Elige el color de tu océano:</p>
+            <button onclick="changeOcean(1)">🌊 Océano azul</button>
+            <button onclick="changeOcean(2)">🩵 Agua turquesa</button>
+            <button onclick="changeOcean(3)">🌌 Mar profundo</button>
+
+            <p>Tipo de letra:</p>
+            <select onchange="changeFont(this.value)">
+                <option value="Brush Script MT">Caligrafía</option>
+                <option value="Georgia">Elegante</option>
+                <option value="Arial">Moderna</option>
+                <option value="Times New Roman">Clásica</option>
+            </select>
+
+            <p>Nombre:</p>
+            <input id="newName" placeholder="Nuevo nombre">
+            <button onclick="changeName()">Cambiar</button>
+        </div>
+
+        <div class="panel" id="historyPanel">
+            <h3>Tu historial de KANZO</h3>
+            <div id="historyList">Todavía no hay búsquedas.</div>
+            <button onclick="clearHistory()">Borrar historial</button>
+        </div>
+
+        <footer>WELCOME TO YOUR WORLD</footer>
+
+    </main>
+
+    <!-- PANTALLA DE LAS APLICACIONES -->
+
+    <section id="appViewer">
+
+        <div class="browserBar">
+            <button onclick="goHome()">← VOLVER A INICIO</button>
+            <span id="pageTitle">KANZO BROWSER</span>
+        </div>
+
+        <iframe id="appFrame"
+            title="Navegador de KANZO"
+            allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+            allowfullscreen>
+        </iframe>
+
+        <div id="blockedMessage">
+            <strong>Esta página no permite mostrarse dentro de KANZO.</strong>
+            <p>Algunas webs bloquean la navegación dentro de otras páginas.</p>
+            <a id="externalLink" href="#" target="_blank" rel="noopener">
+                Abrir esta página en una pestaña nueva
+            </a>
+        </div>
+
+    </section>
+
 </div>
 
 <script>
 let hiddenMode = false;
-let historyItems = JSON.parse(localStorage.getItem("kanzoHistory") || "[]");
+
+let historyItems = JSON.parse(
+    localStorage.getItem("kanzoHistory") || "[]"
+);
 
 function togglePanel(id) {
     const panel = document.getElementById(id);
+
     panel.style.display =
         panel.style.display === "block" ? "none" : "block";
 
     if (id === "historyPanel") showHistory();
 }
 
+function saveSearch(value) {
+    if (hiddenMode) return;
+
+    historyItems.unshift(value);
+    historyItems = historyItems.slice(0, 20);
+
+    localStorage.setItem(
+        "kanzoHistory",
+        JSON.stringify(historyItems)
+    );
+}
+
+function openApp(url, name) {
+    document.getElementById("homeScreen").style.display = "none";
+
+    document.getElementById("appViewer").style.display = "block";
+
+    document.getElementById("pageTitle").textContent = name;
+
+    document.getElementById("blockedMessage").style.display = "none";
+
+    document.getElementById("externalLink").href = url;
+
+    document.getElementById("appFrame").src = url;
+}
+
+function goHome() {
+    document.getElementById("appFrame").src = "about:blank";
+
+    document.getElementById("appViewer").style.display = "none";
+
+    document.getElementById("homeScreen").style.display = "block";
+}
+
 document.getElementById("searchForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const value = document.getElementById("searchInput").value.trim();
+
     if (!value) return;
 
-    if (!hiddenMode) {
-        historyItems.unshift(value);
-        historyItems = historyItems.slice(0, 20);
-        localStorage.setItem("kanzoHistory", JSON.stringify(historyItems));
-    }
+    saveSearch(value);
 
     let url;
 
@@ -332,15 +474,18 @@ document.getElementById("searchForm").addEventListener("submit", function(e) {
     } else if (/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(value)) {
         url = "https://" + value;
     } else {
-        url = "https://www.google.com/search?q=" + encodeURIComponent(value);
+        url = "https://www.google.com/search?q=" +
+            encodeURIComponent(value);
     }
 
-    window.open(url, "_blank");
     document.getElementById("searchInput").value = "";
+
+    openApp(url, value);
 });
 
 function toggleHidden() {
     hiddenMode = !hiddenMode;
+
     document.getElementById("hiddenButton").textContent =
         hiddenMode ? "◉ Oculto: ON" : "◉ Oculto: OFF";
 }
@@ -354,6 +499,7 @@ function showHistory() {
     }
 
     list.innerHTML = "";
+
     historyItems.forEach(item => {
         const p = document.createElement("p");
         p.textContent = item;
@@ -363,7 +509,9 @@ function showHistory() {
 
 function clearHistory() {
     historyItems = [];
+
     localStorage.removeItem("kanzoHistory");
+
     showHistory();
 }
 
@@ -384,11 +532,13 @@ function changeFont(font) {
 
 function changeName() {
     const name = document.getElementById("newName").value.trim();
+
     if (name) {
         document.getElementById("logo").textContent = name;
     }
 }
 </script>
+
 </body>
 </html>
 
