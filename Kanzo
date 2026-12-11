@@ -1,117 +1,161 @@
 
+    
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KANZO</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANZO EDITS</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;background:#fafafa;color:#202124;font-family:Arial,sans-serif}
+header{
+height:65px;background:white;border-bottom:1px solid #ddd;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 6%;position:sticky;top:0;z-index:5
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: white;
-  padding: 35px 20px;
-  background:
-    radial-gradient(ellipse at 20% 20%, #087eaa, transparent 45%),
-    radial-gradient(ellipse at 80% 30%, #087f91, transparent 45%),
-    radial-gradient(ellipse at 50% 90%, #183b91, transparent 50%),
-    #030b28;
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#55aaff}
+.actions{display:flex;gap:18px;font-size:23px}
+main{max-width:850px;margin:auto;padding:25px 20px}
+.profile{display:flex;align-items:center;gap:45px;padding:20px 5%}
+.avatar{
+width:115px;height:115px;border-radius:50%;
+background:linear-gradient(45deg,#55aaff,#a855f7,#ff66a6);
+padding:4px;flex-shrink:0
 }
-
-h1 {
-  font-size: 65px;
-  letter-spacing: 12px;
-  color: #a9edff;
-  text-shadow: 0 0 25px #16cfff;
+.avatar div{
+height:100%;border-radius:50%;background:#151a27;
+display:grid;place-items:center;color:white;font-size:42px;font-weight:bold
 }
-
-.panel {
-  max-width: 550px;
-  margin: 65px auto 30px;
-  padding: 35px 20px;
-  border: 1px solid #65dfff;
-  border-radius: 25px;
-  background: #102b5580;
+.info{flex:1}
+.name{font-size:23px;margin:0 0 15px}
+button{cursor:pointer}
+.follow{
+background:#55aaff;color:white;border:0;border-radius:7px;
+padding:9px 22px;font-weight:bold
 }
-
-input {
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  background: #071b3d;
-  color: white;
-  border: 1px solid #6beaff;
-  margin: 15px 0;
+.stats{display:flex;gap:30px;margin:18px 0}
+.stats strong{font-size:18px}
+.bio{line-height:1.6;font-size:14px}
+.stories{display:flex;gap:25px;overflow:auto;padding:25px 5%}
+.story{text-align:center;min-width:65px;font-size:12px}
+.circle{
+width:66px;height:66px;border-radius:50%;
+background:linear-gradient(45deg,#55aaff,#a855f7,#ff66a6);
+padding:3px;margin-bottom:7px
 }
-
-button {
-  padding: 14px 22px;
-  border: 1px solid #8cecff;
-  border-radius: 15px;
-  background: linear-gradient(120deg, #0879c9, #12bcb9);
-  color: white;
-  font-weight: bold;
+.circle div{
+height:100%;border-radius:50%;background:#172035;
+display:grid;place-items:center;font-size:25px
 }
-
-footer {
-  margin-top: 70px;
-  color: #8bcfe9;
+.tabs{
+display:flex;justify-content:center;gap:65px;
+border-top:1px solid #ddd;padding:18px
+}
+.tabs button{border:0;background:none;font-weight:bold;color:#555}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:4px
+}
+.post{
+aspect-ratio:1/1;position:relative;
+display:grid;place-items:center;
+background:linear-gradient(145deg,#172e58,#10101d);
+color:white;font-size:55px;cursor:pointer
+}
+.post:nth-child(2){background:linear-gradient(145deg,#a855f7,#222)}
+.post:nth-child(3){background:linear-gradient(145deg,#55aaff,#122)}
+.post:nth-child(4){background:linear-gradient(145deg,#ff66a6,#321)}
+.post:nth-child(5){background:linear-gradient(145deg,#222,#666)}
+.post:nth-child(6){background:linear-gradient(145deg,#12666d,#10101e)}
+.post small{
+position:absolute;bottom:10px;left:10px;
+font-size:12px;font-weight:bold
+}
+.post.liked:after{
+content:"♥";position:absolute;font-size:70px;color:white;
+text-shadow:0 2px 10px #000
+}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(max-width:500px){
+.profile{gap:20px;padding:15px 0}
+.avatar{width:85px;height:85px}
+.name{font-size:18px}
+.stats{gap:15px}
+.stories{gap:15px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
-<h1>KANZO</h1>
-<p>YOUR BLUE UNIVERSE</p>
+<div class="logo">KANZO<span>EDITs</span></div>
+<div class="actions">
+<span onclick="alert('Crear publicación')">＋</span>
+<span onclick="alert('Notificaciones ❤️')">♡</span>
+<span>☰</span>
+</div>
 </header>
 
 <main>
-<section class="panel">
-<h2>Explora tus aplicaciones</h2>
-<p>Escribe la URL de una aplicación</p>
-<input id="url" placeholder="https://ejemplo.com">
-<button onclick="openURL()">ENTRAR ↗</button>
+<section class="profile">
+<div class="avatar"><div>K</div></div>
+<div class="info">
+<p class="name">kanzo.edits ✨</p>
+<button class="follow" id="follow" onclick="toggleFollow()">Seguir</button>
+<div class="stats">
+<div><strong>6</strong><br>posts</div>
+<div><strong id="followers">0</strong><br>seguidores</div>
+<div><strong>120</strong><br>seguidos</div>
+</div>
+</div>
 </section>
 
-<button onclick="hiddenMode()">◉ OCULTO</button>
-<p id="message">Bienvenido a KANZO</p>
+<div class="bio">
+<strong>KANZO EDITS</strong><br>
+🎬 Edits | Creativity | Trends<br>
+💙 Welcome to my world!
+</div>
+
+<section class="stories">
+<div class="story"><div class="circle"><div>💙</div></div>Blue</div>
+<div class="story"><div class="circle"><div>🔥</div></div>Edits</div>
+<div class="story"><div class="circle"><div>🎧</div></div>Music</div>
+<div class="story"><div class="circle"><div>✨</div></div>Best</div>
+<div class="story"><div class="circle"><div>⭐</div></div>Stars</div>
+</section>
+
+<div class="tabs">
+<button>▦ PUBLICACIONES</button>
+<button>♡ ME GUSTA</button>
+</div>
+
+<section class="grid">
+<div class="post" onclick="like(this)">💙<small>♡ 120</small></div>
+<div class="post" onclick="like(this)">✨<small>♡ 85</small></div>
+<div class="post" onclick="like(this)">🎧<small>♡ 230</small></div>
+<div class="post" onclick="like(this)">🔥<small>♡ 150</small></div>
+<div class="post" onclick="like(this)">🌟<small>♡ 98</small></div>
+<div class="post" onclick="like(this)">🦋<small>♡ 200</small></div>
+</section>
+
+<footer>© 2026 KANZO EDITS · Made with 💙</footer>
 </main>
 
-<footer>KANZO © 2026</footer>
-
 <script>
-function openURL() {
-  let address = document.getElementById("url").value.trim();
-  if (!address) {
-    document.getElementById("message").textContent =
-      "Escribe una URL primero.";
-    return;
-  }
-  if (!/^https?:\/\//i.test(address)) {
-    address = "https://" + address;
-  }
-  try {
-    let url = new URL(address);
-    if (!["http:", "https:"].includes(url.protocol)) throw new Error();
-    window.open(url.href, "_blank");
-  } catch {
-    document.getElementById("message").textContent =
-      "La URL no es válida.";
-  }
+let following=false;
+function toggleFollow(){
+ following=!following;
+ document.getElementById("follow").textContent=
+ following?"Siguiendo":"Seguir";
+ document.getElementById("followers").textContent=
+ following?"1":"0";
 }
-
-function hiddenMode() {
-  document.getElementById("message").textContent =
-    "Modo oculto activado en KANZO.";
+function like(post){
+ post.classList.toggle("liked");
 }
 </script>
+
 </body>
 </html>
+
